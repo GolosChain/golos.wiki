@@ -22,4 +22,4 @@ Anyone can assign themselves to an unassigned issue. If you wish to work on a is
 
 ## GitHub Labels
 
-GitHub labels are very useful for categorizing issues in terms of severity, task difficulty, impact (e.g. causes a hardfork), etc. However, they become less useful as categorizations if new labels with overlapping meanings are created, so please be sure there are no similar labels before creating new ones.
+GitHub labels are very useful for categorizing issues in terms of severity, task difficulty, impact (e.g. causes a hardfork), etc. However, they become less useful as categorizations if new labels with overlapping meanings are created, so please be sure there are no [similar labels](https://github.com/Rsteem/steem/wiki/Labels) before creating new ones.
