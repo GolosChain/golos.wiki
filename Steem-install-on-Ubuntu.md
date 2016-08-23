@@ -1,3 +1,11 @@
+You can use it line-by-line or create file steem-install.sh
+All you have to do, is place the script wherever you want to install steem. Then place your config.ini next to it (optional)
+
+Than do 
+```bash 
+chmod +x steem-install.sh && ./steem-install.sh
+```
+
 ```bash
 #!/bin/bash
 
@@ -33,4 +41,23 @@ fi
 
 # prep the local blockchain
 ./steemd --replay
+```
+
+After installation, our target folder should be like this:
+```bash
+besson@ubuntu:~/Desktop/test$ tree -L 2
+.
+├── config.ini <=== (our config.ini backup)
+├── steem
+│   ├── (source code files)
+├── steemd <=== (we probably only care about this folder)
+│   ├── cli_wallet
+│   ├── steemd
+│   └── witness_node_data_dir  <=== (config.ini and blockchain in here)
+└── steem-install.sh
+```
+
+If blockchain forks, or there is a new version of steem out, all we have to do, is re-run the script.
+```bash
+./steem-install.sh
 ```
