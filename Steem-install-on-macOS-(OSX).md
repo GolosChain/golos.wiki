@@ -29,3 +29,5 @@ tar -zxvf witness_node_data_dir.tar.gz
 rm witness_node_data_dir.tar.gz
 mv witness_node_data_dir/ programs/steemd/
 ```
+
+Now you can run steem with `./steemd` command. Don't forget add config.ini to witness_node_data_dir
