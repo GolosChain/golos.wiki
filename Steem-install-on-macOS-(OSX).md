@@ -31,3 +31,22 @@ mv witness_node_data_dir/ programs/steemd/
 ```
 
 Now you can run steem with `./steemd` command. Don't forget set config.ini in witness_node_data_dir
+
+[OPENSSL NOTE] If you can't link openssl with brew than do this:
+
+1. Restart your mac and press CMD+R, than open terminal and enter `csrutil disable` -> reboot again
+1. Locate your brew openssl path (ex. /usr/local/Cellar/openssl/1.0.2h_1/bin/openssl)
+1. Move original openssl `sudo mv /usr/bin/openssl /usr/bin/openssl_old`
+1. Link new openssl `ln -s /usr/local/Cellar/openssl/1.0.2h_1/bin/openssl /usr/local/bin/openssl`
+1. Enter `openssl version -a`, you should see: 
+```bash
+OpenSSL 1.0.2h  3 May 2016
+built on: reproducible build, date unspecified
+platform: darwin64-x86_64-cc
+...
+```
+
+[BOOST NOTE] If you have any error with boost, pass path to cmake:
+```bash
+cmake -DBOOST_ROOT='/usr/local/Cellar/boost160/1.60.0' -DCMAKE_BUILD_TYPE=Release -DLOW_MEMORY_NODE=ON .
+```
