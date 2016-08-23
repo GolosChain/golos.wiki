@@ -30,4 +30,4 @@ rm witness_node_data_dir.tar.gz
 mv witness_node_data_dir/ programs/steemd/
 ```
 
-Now you can run steem with `./steemd` command. Don't forget add config.ini to witness_node_data_dir
+Now you can run steem with `./steemd` command. Don't forget set config.ini in witness_node_data_dir
