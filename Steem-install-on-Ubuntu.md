@@ -1,4 +1,4 @@
-`
+```bash
 #!/bin/bash
 
 # install dependencies
@@ -33,4 +33,4 @@ fi
 
 # prep the local blockchain
 ./steemd --replay
-`
+```
