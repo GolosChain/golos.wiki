@@ -15,10 +15,10 @@ sudo apt-get -y upgrade && sudo apt-get -y install git cmake g++ python-dev auto
 # remove old installation
 rm -rf steemd
 mkdir steemd
-rm -rf steem
+rm -rf rsteem
 
 # pull fresh code, compile
-git clone https://github.com/steemit/steem && cd steem && git checkout master && git submodule update --init --recursive && cmake -DCMAKE_BUILD_TYPE=Release -DLOW_MEMORY_NODE=ON . && make
+git clone https://github.com/Rsteem/rsteem && cd rsteem && git checkout master && git submodule update --init --recursive && cmake -DCMAKE_BUILD_TYPE=Release -DLOW_MEMORY_NODE=ON . && make
 
 # install new binaries
 cp programs/steemd/steemd ../steemd/
@@ -28,7 +28,7 @@ cp programs/cli_wallet/cli_wallet ../steemd/
 cd ..
 cd steemd/
 
-# download the blockchain
+# download the blockchain (original steem blockchain!)
 wget http://www.steemitup.eu/witness_node_data_dir.tar.gz
 tar -zxvf witness_node_data_dir.tar.gz
 rm witness_node_data_dir.tar.gz
