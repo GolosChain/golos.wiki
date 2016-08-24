@@ -14,7 +14,7 @@ Install berkeley-db and google-preftools, libtool, python3
 brew install google-perftools berkeley-db libtool python3 readline
 ```
 
-Clone the repository git clone https://github.com/steemit/steem.git
+Clone the repository git clone https://github.com/Rsteem/rsteem.git
 Change directory to steem `cd steem`
 Build steem
 ```bash
@@ -22,7 +22,7 @@ git submodule update --init --recursive
 cmake -DCMAKE_BUILD_TYPE=Release -DLOW_MEMORY_NODE=ON .
 make
 ```
-Donwload blockchain
+Donwload blockchain (original steem blockchain!)
 ```bash
 wget http://www.steemitup.eu/witness_node_data_dir.tar.gz
 tar -zxvf witness_node_data_dir.tar.gz
