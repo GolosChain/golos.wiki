@@ -22,17 +22,10 @@ git submodule update --init --recursive
 cmake -DCMAKE_BUILD_TYPE=Release -DLOW_MEMORY_NODE=ON .
 make
 ```
-Donwload blockchain (original steem blockchain!)
-```bash
-wget http://www.steemitup.eu/witness_node_data_dir.tar.gz
-tar -zxvf witness_node_data_dir.tar.gz
-rm witness_node_data_dir.tar.gz
-mv witness_node_data_dir/ programs/steemd/
-```
 
 Now you can run steem with `./steemd` command. Don't forget set config.ini in witness_node_data_dir
 
-[OPENSSL NOTE] If you can't link openssl with brew than do this:
+**OPENSSL NOTE** If you can't link openssl with brew than do this:
 
 1. Restart your mac and press CMD+R, than open terminal and enter `csrutil disable` -> reboot again
 1. Locate your brew openssl path (ex. /usr/local/Cellar/openssl/1.0.2h_1/bin/openssl)
@@ -50,7 +43,7 @@ platform: darwin64-x86_64-cc
 cmake -DOPENSSL_ROOT_DIR='/usr/local/Cellar/openssl/1.0.2h_1/' -DCMAKE_BUILD_TYPE=Release -DLOW_MEMORY_NODE=ON .
 ```
 
-[BOOST NOTE] If you have any error with boost:
+**BOOST NOTE** If you have any error with boost:
 ```bash
 brew uninstall boost
 brew install homebrew/versions/boost160
