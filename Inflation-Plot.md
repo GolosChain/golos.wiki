@@ -9,16 +9,15 @@ It will generate file _model.json_ for you, which contains 10-year supply data. 
 python3 inflation_plot.py model.json
 ```
 **NOTE #1** You should have already installed _matplotlib_ for python3.
-
 ```bash
-git clone https://github.com/matplotlib/matplotlib
-cd matplotlib
-python3 setup.py build
-sudo python3 setup.py install
+brew install homebrew/python/numpy --with-python3
 ```
 
-Also check are there any **REQUIRED DEPENDENCIES AND EXTENSIONS** with **NO** and install it with brew
-[stackoverflow](http://stackoverflow.com/a/8606026)
+```bash
+brew install homebrew/python/matplotlib --with-python3
+```
+
+Also check [stackoverflow](http://stackoverflow.com/a/8606026)
 
 **NOTE #2** If you would like to look into model.json use SublimeText editor.
 
