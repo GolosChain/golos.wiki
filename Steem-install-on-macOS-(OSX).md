@@ -14,7 +14,11 @@ Install berkeley-db and google-preftools, libtool, python3
 brew install google-perftools berkeley-db libtool python3 readline
 ```
 
-Clone the repository git clone https://github.com/Rsteem/rsteem.git
+Clone the repository 
+```bash
+git clone https://github.com/Rsteem/rsteem.git
+```
+
 Change directory to steem `cd steem`
 Build steem
 ```bash
