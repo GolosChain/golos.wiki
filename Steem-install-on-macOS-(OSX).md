@@ -46,6 +46,10 @@ platform: darwin64-x86_64-cc
 ...
 ```
 
+```bash
+cmake -DOPENSSL_ROOT_DIR='/usr/local/Cellar/openssl/1.0.2h_1/' -DCMAKE_BUILD_TYPE=Release -DLOW_MEMORY_NODE=ON .
+```
+
 [BOOST NOTE] If you have any error with boost:
 ```bash
 brew uninstall boost
