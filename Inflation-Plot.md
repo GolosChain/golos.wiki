@@ -18,6 +18,7 @@ sudo python3 setup.py install
 ```
 
 Also check are there any **REQUIRED DEPENDENCIES AND EXTENSIONS** with **NO** and install it with brew
+[stackoverflow](http://stackoverflow.com/a/8606026)
 
 **NOTE #2** If you would like to look into model.json use SublimeText editor.
 
