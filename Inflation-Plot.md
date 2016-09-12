@@ -32,6 +32,7 @@ rvec shows total number of **STEEM satoshis** created since genesis for:
 - Vesting rewards balancing PoW rewards
 
 **b** is **block** number
+
 **s** is **total** supply
 
 **Some possible sources of inaccuracy, the direction and estimated relative sizes of these effects:**
