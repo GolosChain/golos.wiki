@@ -46,7 +46,12 @@ platform: darwin64-x86_64-cc
 ...
 ```
 
-[BOOST NOTE] If you have any error with boost, pass path to cmake:
+[BOOST NOTE] If you have any error with boost:
+```bash
+brew uninstall boost
+brew install homebrew/versions/boost160
+```
+
 ```bash
 cmake -DBOOST_ROOT='/usr/local/Cellar/boost160/1.60.0' -DCMAKE_BUILD_TYPE=Release -DLOW_MEMORY_NODE=ON .
 ```
