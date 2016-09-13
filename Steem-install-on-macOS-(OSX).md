@@ -1,5 +1,6 @@
 cmake -DCMAKE_BUILD_TYPE=Release -DLOW_MEMORY_NODE=ON -DOPENSSL_ROOT_DIR='/usr/local/Cellar/openssl/1.0.2h_1/' .
 brew install homebrew/versions/boost160
+cmake -DCMAKE_BUILD_TYPE=Release -DLOW_MEMORY_NODE=ON -DOPENSSL_ROOT_DIR='/usr/local/Cellar/openssl/1.0.2h_1/' -DBOOST_ROOT='/usr/local/Cellar/boost160/1.60.0/' .
 
 Before you should install XCode and Homebrew, than
 
