@@ -16,11 +16,11 @@ brew install google-perftools berkeley-db libtool python3 readline
 
 Clone the repository 
 ```bash
-git clone https://github.com/Rsteem/rsteem.git
+git clone https://github.com/GolosChain/golos
 ```
 
-Change directory to steem `cd steem`
-Build steem
+Change directory to golos `cd golos`
+Build golos
 ```bash
 git submodule update --init --recursive
 cmake -DCMAKE_BUILD_TYPE=Release -DLOW_MEMORY_NODE=ON .
