@@ -4,7 +4,14 @@ If you want to build `golosd` without docker your OS should be Ubuntu 16.04.
 There is no a simple way to build `golosd` under any other version of Linux.
 
 ## Build under Docker
-Building of docker container can be done on any OS. And it is a quite simple:
+Building of a  docker container can be done on any OS.
+Before starting of new version of `golosd`, you should stop a previous version of docker container:
+```
+docker stop golos-default
+docker rm golos-default
+```
+
+Building of a docker container is quite simple:
 ```
 git clone https://github.com/GolosChain/golos.git
 cd golos
