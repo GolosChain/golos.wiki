@@ -13,8 +13,9 @@ docker build -t goloschain/golos -f Dockerfile .
 
 ## Run docker container
 ```
-docker run \
-    -d -p 2001:2001 -p 8090:8090 --name golos-default \
+docker run -d \
+    -p 2001:2001 -p 8090:8090 -p 8091:8091 \
+    --name golos-default \
     goloschain/golos
 ```
 
