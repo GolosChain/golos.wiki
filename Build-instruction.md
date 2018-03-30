@@ -18,7 +18,7 @@ Building of a docker container is quite simple. But before it, you should clone 
 git clone https://github.com/GolosChain/golos.git
 cd golos
 ```
-Now, you can modify config.ini, and set values for `witness` and `private-key`. If you don't need all `plugins`, you can remove them. To do all this, you should modify file `share/golosd/config/config.ini`. And now, you can build docker-container from the root of the project:
+Now, you can modify config.ini, and set values for `witness` and `private-key`. If you don't need some `plugins`, you can remove them. To do all this, you should modify file `share/golosd/config/config.ini`. And now, you can build docker-container from the root of the project:
 ```
 sudo docker build -t goloschain/golos -f Dockerfile .
 ```
@@ -60,7 +60,7 @@ cmake \
 make -j $(nproc)
 sudo make install
 ```
-Before starting of  new version of `golosd`, you should get config-file https://github.com/GolosChain/golos/blob/master/share/golosd/config/config.ini and set values for `witness` and `private-key`. If you don't need all `plugins`, you can remove them. After that you should stop previous version of daemon and replay blockchain:
+Before starting the new version of `golosd`, you should get config-file https://github.com/GolosChain/golos/blob/master/share/golosd/config/config.ini and set values for `witness` and `private-key`. If you don't need some `plugins`, you can remove them. After that you should stop previous version of daemon and replay blockchain:
 ```
 # Stopping of your daemon depends on your configuration. For example, if it's a simple running application: pkill -15 golosd
 
