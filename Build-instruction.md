@@ -21,7 +21,7 @@ docker run -d \
 
 ## Get logs from docker container:
 ```
-docker logs --tail 10 -f golos-default  # follow along
+docker logs --tail 10 -f golos-default
 ```
 
 ## Build from sources:
