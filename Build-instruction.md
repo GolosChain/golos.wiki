@@ -82,7 +82,7 @@ After that you should stop a previous version of daemon and replay blockchain:
 # Stopping of your daemon depends on your configuration. 
 # For example, if it's a simple running application: pkill -15 golosd
 
-# Now, you can replay blockchain from blocklog without resync:
+# Now, you can replay blockchain from block_log without resync:
 /usr/local/bin/golosd --replay-blockchain
 ```
 
