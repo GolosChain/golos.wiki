@@ -19,12 +19,12 @@ docker run -d \
     goloschain/golos
 ```
 
-## Get logs from docker container:
+## Get logs from docker container
 ```
 docker logs --tail 10 -f golos-default
 ```
 
-## Build from sources:
+## Build from sources
 The following instruction is actual only for Ununtu 16.04.
 ```
 # Install required packages:
