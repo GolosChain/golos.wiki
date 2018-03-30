@@ -1,8 +1,30 @@
 # Introduction
-Golos can be build from sources only in Ubuntu 16.04 Server. It doesn't work under any other OS.
-If you use any other Linux distributive, you should build docker container.
+We ship a Dockerfile in project to simplify the process of building and running of `golosd`.
+If you want to build `golosd` without docker your OS should be Ubuntu 16.04.
+There is no a simple way to build `golosd` under any other version of Linux.
+
+## Build under Docker
+Building of docker container can be done on any OS. And it is a quite simple:
+```
+git clone https://github.com/GolosChain/golos.git
+cd golos
+docker build -t goloschain/golos -f Dockerfile .
+```
+
+## Run docker container
+```
+docker run \
+    -d -p 2001:2001 -p 8090:8090 --name golos-default \
+    goloschain/golos
+```
+
+## Get logs from docker container:
+```
+docker logs --tail 10 -f golos-default  # follow along
+```
 
 ## Build from sources:
+The following instruction is actual only for Ununtu 16.04.
 ```
 # Install required packages:
 sudo apt-get install -y \
@@ -31,7 +53,7 @@ sudo pip3 install gcovr
 # Clone source code from github:
 git clone https://github.com/GolosChain/golos.git
 cd golos
-git submodule update --init --recursive
+git submodule update --init --recursive -f
 
 # Configure the project:
 mkdir build
@@ -49,7 +71,7 @@ cmake \
 make -j $(nproc)
 sudo make install
 
-# Ok. Now, we should configure enviroment for the golosd.
+# Ok. Now, we should configure environment for the golosd.
 
 # Create user for daemon:
 sudo useradd -s /bin/bash -m -d /var/lib/golosd golosd
@@ -70,21 +92,4 @@ sudo chmod +x /etc/service/golosd/run
 
 # The golosd can be started:
 sudo runsv /etc/service/golosd
-```
-
-## Build from Docker
-Build docker container can be build on any OS.
-```
-git clone https://github.com/GolosChain/golos.git
-cd golos
-docker build -t goloschain/golos -f Dockerfile .
-```
-
-## Run docker container
-```
-docker run \
-    -d -p 2001:2001 -p 8090:8090 --name golos-default \
-    goloschain/golos
-
-docker logs -f golos-default  # follow along
 ```
