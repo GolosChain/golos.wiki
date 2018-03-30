@@ -77,7 +77,7 @@ Before starting the new version of `golosd`, you should get config-file https://
 
 As an example, you can get the following file with minimal settings for a witness-node: https://github.com/GolosChain/golos/blob/master/share/golosd/config/config_witness.ini.
 
-After that you should stop previous version of daemon and replay blockchain:
+After that you should stop a previous version of daemon and replay blockchain:
 ```
 # Stopping of your daemon depends on your configuration. 
 # For example, if it's a simple running application: pkill -15 golosd
