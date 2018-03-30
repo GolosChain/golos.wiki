@@ -21,11 +21,13 @@ cd golos
 Now, you can modify config.ini, and set values for:
 1. `witness` 
 2. `private-key`
-3. `plugins` - if you don't need some of them you can remove one. 
+3. `enable-stale-production` set to `false`
+4. `required-participation` set to `33`
+5. `plugins` - if you don't need some of them you can remove one. 
 
 To do all of this, you should modify file `share/golosd/config/config.ini`. 
 
-As an example, you can get the following file with minimal settings for a witness-node: https://github.com/GolosChain/golos/blob/master/share/golosd/config/config_witness.ini. 
+As an example, you can get the minimal list of plugings for witness-node from the following file: https://github.com/GolosChain/golos/blob/master/share/golosd/config/config_witness.ini. 
  
 And now, you can build docker-container from the root of the project:
 ```
@@ -73,9 +75,11 @@ Before starting the new version of `golosd`, you should get config-file https://
 
 1. `witness` 
 2. `private-key`
-3. `plugins` - if you don't need some of them you can remove one.
+3. `enable-stale-production` set to `false`
+4. `required-participation` set to `33`
+5. `plugins` - if you don't need some of them you can remove one.
 
-As an example, you can get the following file with minimal settings for a witness-node: https://github.com/GolosChain/golos/blob/master/share/golosd/config/config_witness.ini.
+As an example, you can get the minimal list of plugings for witness-node from the following file: https://github.com/GolosChain/golos/blob/master/share/golosd/config/config_witness.ini.
 
 After that you should stop a previous version of daemon and replay blockchain:
 ```
