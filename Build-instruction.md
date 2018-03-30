@@ -76,7 +76,7 @@ sudo make install
 # Create user for daemon:
 sudo useradd -s /bin/bash -m -d /var/lib/golosd golosd
 
-# Copy the genesis initional file for the blockchain:
+# Copy the genesis initial file for the blockchain:
 sudo cp ../share/golosd/snapshot5392323.json /var/lib/golosd/
 
 # Copy config files to the /etc directory:
