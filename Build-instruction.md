@@ -5,7 +5,8 @@ There is no a simple way to build `golosd` under any other version of Linux.
 
 ## Build under Docker
 Building of a  docker container can be done on any OS.
-Before starting of new version of `golosd`, you should stop a previous version of docker container:
+**PLEASE, DON'T FORGET TO STORE YOU PRIVATE KEY**
+Before starting of new version of `golosd`, you should stop the previous version of docker container:
 ```
 docker stop golos-default
 docker rm golos-default
