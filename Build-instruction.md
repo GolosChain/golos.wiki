@@ -5,6 +5,7 @@ There is no a simple way to build `golosd` under any other version of Linux.
 
 # Attention
 **PLEASE, DON'T FORGET TO SAVE YOUR PRIVATE KEY**
+On upgrade time you can disable signing of blocks by witness: https://golos.io/ru--golos/@vik/ustanovka-i-nastroika-rezervnykh-nod-vozmozhnost-obkhoditsya-bez-nikh-ne-narushaya-rabotu-golosa 
 
 ## Build under Docker
 Building of a docker container can be done on any OS.
