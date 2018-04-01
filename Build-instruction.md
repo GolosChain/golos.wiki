@@ -202,4 +202,8 @@ sudo chmod +x /etc/service/golosd/run
 
 # The golosd can be started:
 sudo runsv /etc/service/golosd
+
+# Do the following steps if you got error like: `fatal: unable to lock supervise/lock: temporary failure`:
+sudo systemctl stop runit
+sudo systemctl start runit
 ```
