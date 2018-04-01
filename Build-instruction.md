@@ -14,6 +14,7 @@ Before starting of the new version of `golosd`, you should stop the previous ver
 ```
 docker stop golos-default
 docker rm golos-default
+docker image rm goloschain/golos
 ```
 Building of a docker container is quite simple. But before it, you should clone repository and create your own config-file.
 ```
@@ -44,9 +45,49 @@ sudo docker run -d \
     goloschain/golos
 ```
 
+## Run docker container with external volume
+If you want to edit `config.ini` and don't want resync golosd on each docker rebuild, you may mount directories as external volumes.
+
+Good description is here: https://golos.io/golosd/@ropox/zapusk-golos-nody-v-konteijnere-dokera
+
+Steps:
+```
+# Create directory for configuration files:
+sudo mkdir -p /etc/golosd
+
+# Copy config files to the /etc directory:
+sudo cp share/golosd/seednodes /etc/golosd/
+sudo cp share/golosd/config/config.ini /etc/golosd/
+
+# Create directory for the blockchain:
+sudo mkdir -p /var/lib/golosd/
+
+# Copy the genesis initial file for the blockchain:
+sudo cp share/golosd/snapshot5392323.json /var/lib/golosd/
+```
+Running of docker container with the external volumes is slightly different:
+```
+sudo docker run -d \
+    -p 2001:2001 -p 8090:8090 -p 8091:8091 \
+    -v /etc/golosd:/etc/golosd \
+    -v /var/lib/golosd:/var/lib/golosd/ \
+    --name golos-default \
+    goloschain/golos
+```
+
 ## Get logs from docker container
 ```
 sudo docker logs --tail 10 -f golos-default
+```
+
+## Stop docker container
+```
+sudo docker stop golos-default
+```
+
+## Start docker container
+```
+sudo docker start golos-default
 ```
 
 ## Build from sources (upgrade from previous version of daemon).
