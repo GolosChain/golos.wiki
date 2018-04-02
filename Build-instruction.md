@@ -41,6 +41,7 @@ max-write-wait-retries = 3
 single-write-thread = true 
 
 If in the docker without external volumes - then 32 for the witness node.
+
 if with external volumes - it is 24 - after updating to 0.17.1 itself it will grow
 
 
