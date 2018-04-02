@@ -28,7 +28,7 @@ Now, you can modify config.ini, and set values for:
 4. `required-participation` set to `33`
 5. `plugins` - if you don't need some of them you can remove one. 
 
-stable tag for public node [0.17.1](https://github.com/GolosChain/golos/releases/tag/v0.17.1)
+stable tag for public node [0.17.1RC1](https://github.com/GolosChain/golos/releases/tag/v0.17.1RC1)
 
 Additional parameters are defaultable in default
 
