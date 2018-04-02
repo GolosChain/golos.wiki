@@ -32,14 +32,13 @@ stable tag for public node [0.17.1RC1](https://github.com/GolosChain/golos/relea
 
 Additional parameters are defaultable in default
 
+```
 read-wait-micro = 500000
 max-read-wait-retries = 2
-
 write-wait-micro = 500000
 max-write-wait-retries = 3
-
 single-write-thread = true 
-
+```
 If in the docker without external volumes - then 32 for the witness node.
 
 if with external volumes - it is 24 - after updating to 0.17.1 itself it will grow
