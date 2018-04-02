@@ -28,6 +28,19 @@ Now, you can modify config.ini, and set values for:
 4. `required-participation` set to `33`
 5. `plugins` - if you don't need some of them you can remove one. 
 
+stable tag for public node [0.17.1](https://github.com/GolosChain/golos/releases/tag/v0.17.1)
+
+Additional parameters are defaultable in default
+
+read-wait-micro = 500000
+max-read-wait-retries = 2
+
+write-wait-micro = 500000
+max-write-wait-retries = 3
+
+single-write-thread = true 
+
+
 To do all of this, you should modify file `share/golosd/config/config.ini`. 
 
 As an example, you can get the minimal list of plugings for witness-node from the following file: https://github.com/GolosChain/golos/blob/master/share/golosd/config/config_witness.ini. 
