@@ -9,6 +9,8 @@ There is no a simple way to build `golosd` under any other version of Linux.
 On upgrade time you can disable signing of blocks by witness: https://golos.io/ru--golos/@vik/ustanovka-i-nastroika-rezervnykh-nod-vozmozhnost-obkhoditsya-bez-nikh-ne-narushaya-rabotu-golosa 
 
 ## Build under Docker
+The stable tag for a public node [0.17.2](https://github.com/GolosChain/golos/releases/tag/v0.17.2)
+
 Building of a docker container can be done on any OS.
 Before starting of the new version of `golosd`, you should stop the previous version of docker container and drop it:
 ```
@@ -23,30 +25,14 @@ cd golos
 ```
 Now, you can modify config.ini, and set values for:
 1. `witness` 
-2. `private-key`
-3. `enable-stale-production` set to `false`
-4. `required-participation` set to `33`
-5. `plugins` - if you don't need some of them you can remove one. 
-
-stable tag for public node [0.17.1RC1](https://github.com/GolosChain/golos/releases/tag/v0.17.1RC1)
-
-Additional parameters are defaultable in default
-
-```
-read-wait-micro = 500000
-max-read-wait-retries = 2
-write-wait-micro = 500000
-max-write-wait-retries = 3
-single-write-thread = true 
-```
-If in the docker without external volumes - then 32 for the witness node.
-
-if with external volumes - it is 24 - after updating to 0.17.1 itself it will grow
-
+1. `private-key`
+1. `plugins` - if you don't need some of them you can remove one. 
 
 To do all of this, you should modify file `share/golosd/config/config.ini`. 
 
 As an example, you can get the minimal list of plugings for witness-node from the following file: https://github.com/GolosChain/golos/blob/master/share/golosd/config/config_witness.ini. 
+
+If you want to save some memory you may build the daemon with the flag `-DLOW_MEMORY_NODE=TRUE`. To do it, you should modify the file `CMakeLists.txt` in the root of the project.
  
 And now, you can build docker-container from the root of the project:
 ```
@@ -56,7 +42,7 @@ sudo docker build -t goloschain/golos -f Dockerfile .
 ## Run docker container
 ```
 sudo docker run -d \
-    -p 2001:2001 -p 8090:8090 -p 8091:8091 \
+    -p 4243:4243 -p 8090:8090 -p 8091:8091 \
     --name golos-default \
     goloschain/golos
 ```
@@ -84,7 +70,7 @@ sudo cp share/golosd/snapshot5392323.json /var/lib/golosd/
 Running of docker container with the external volumes is slightly different:
 ```
 sudo docker run -d \
-    -p 2001:2001 -p 8090:8090 -p 8091:8091 \
+    -p 4243:4243 -p 8090:8090 -p 8091:8091 \
     -v /etc/golosd:/etc/golosd \
     -v /var/lib/golosd:/var/lib/golosd/ \
     --name golos-default \
@@ -123,7 +109,6 @@ cmake \
     -DBUILD_SHARED_LIBRARIES=FALSE \
     -DLOW_MEMORY_NODE=FALSE \
     -DCHAINBASE_CHECK_LOCKING=FALSE \
-    -DCLEAR_VOTES=FALSE \
     ..
 
 # Build project and install the daemon to /usr/local/:
@@ -133,10 +118,8 @@ sudo make install
 Before starting the new version of `golosd`, you should get config-file https://github.com/GolosChain/golos/blob/master/share/golosd/config/config.ini and set values for:
 
 1. `witness` 
-2. `private-key`
-3. `enable-stale-production` set to `false`
-4. `required-participation` set to `33`
-5. `plugins` - if you don't need some of them you can remove one.
+1. `private-key`
+1. `plugins` - if you don't need some of them you can remove one.
 
 As an example, you can get the minimal list of plugings for witness-node from the following file: https://github.com/GolosChain/golos/blob/master/share/golosd/config/config_witness.ini.
 
@@ -190,7 +173,6 @@ cmake \
     -DBUILD_SHARED_LIBRARIES=FALSE \
     -DLOW_MEMORY_NODE=FALSE \
     -DCHAINBASE_CHECK_LOCKING=FALSE \
-    -DCLEAR_VOTES=FALSE \
     ..
 
 # Build project and install the daemon to /usr/local/:
