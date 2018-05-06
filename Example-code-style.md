@@ -36,10 +36,10 @@ class foo final:
 public:
     void invoke() override {
 
-        for() {
+        for () {
         }
 
-        if() {
+        if () {
             std::cerr<<"!"<<std::endl;
         } else {
 
@@ -88,6 +88,5 @@ private:
     std::string name_;
 };
 
-} // b
-} // a
+} } // a::b
 ```
