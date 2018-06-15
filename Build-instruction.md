@@ -58,7 +58,7 @@ sudo docker run -d \
     --name golos-default  goloschain/golos:latest
 ```
 
-## Replying of the blockchain
+## Replaying of the blockchain
 If you have the blockchain (two files `/var/lib/golosd/blockchain/block_log` and `/var/lib/blockchain/block_log.index`) you may start replaying, because it is much faster than resyncing from a network.
 
 To start replaying you should run an additional container:
@@ -83,7 +83,7 @@ sudo docker logs --tail 10 -f golos-replaying
 sudo docker stop golos-replaying
 sudo docker rm golos-replaying
 
-# Replying is complete, now you can run normal golosd:
+# Replaying is complete, now you can run normal golosd:
 sudo docker run -d \
     -p 4243:4243 \
     -p 8090:8090 \
