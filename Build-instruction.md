@@ -59,9 +59,9 @@ sudo docker run -d \
 ```
 
 ## Replying of the blockchain
-If you have the blockchain (two files `/var/lib/golosd/blockchain/block_log` and `/var/lib/blockchain/block_log.index`) you may start replying, because it is much faster than resyncing from a network.
+If you have the blockchain (two files `/var/lib/golosd/blockchain/block_log` and `/var/lib/blockchain/block_log.index`) you may start replaying, because it is much faster than resyncing from a network.
 
-To start replying you should run an additional container:
+To start replaying you should run an additional container:
 ```
 # Make sure that default container is stopped:
 sudo docker ps | grep golos-default
@@ -74,14 +74,14 @@ sudo docker run -d \
     --env STEEMD_EXTRA_OPTS=--replay-blockchain \
     -v /etc/golosd:/etc/golosd \
     -v /var/lib/golosd:/var/lib/golosd \
-    --name golos-replying  goloschain/golos:latest
+    --name golos-replaying  goloschain/golos:latest
     
 # To see the progress:
-sudo docker logs --tail 10 -f golos-replying
+sudo docker logs --tail 10 -f golos-replaying
 
 # Wait finishing ... , and stop the container and remove one:
-sudo docker stop golos-replying
-sudo docker rm golos-replying
+sudo docker stop golos-replaying
+sudo docker rm golos-replaying
 
 # Replying is complete, now you can run normal golosd:
 sudo docker run -d \
