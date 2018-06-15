@@ -58,7 +58,7 @@ sudo docker run -d \
     --name golos-default  goloschain/golos:latest
 ```
 
-## Replying golosd 
+## Replying of the golosd 
 If you have the blockchain (two files `/var/lib/golosd/blockchain/block_log` and `/var/lib/blockchain/block_log.index`) you may start replying, because it is much faster than resyncing from a network.
 
 To start replying you should run an additional container:
