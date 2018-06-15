@@ -8,53 +8,22 @@ There is no a simple way to build `golosd` under any other version of Linux.
 
 On upgrade time you can disable signing of blocks by witness: https://golos.io/ru--golos/@vik/ustanovka-i-nastroika-rezervnykh-nod-vozmozhnost-obkhoditsya-bez-nikh-ne-narushaya-rabotu-golosa 
 
-## Build under Docker
-The stable tag for a public node [0.17.2](https://github.com/GolosChain/golos/releases/tag/v0.17.2)
+## Stop and remove the previous version of golosd
+Before starting of the new version of golosd, you should stop and remove the previous version of golosd
 
-Building of a docker container can be done on any OS.
-Before starting of the new version of `golosd`, you should stop the previous version of docker container and drop it:
 ```
 docker stop golos-default
 docker rm golos-default
-docker image rm goloschain/golos
 ```
-Building of a docker container is quite simple. But before it, you should clone repository and create your own config-file.
+
+## Prepare configuration for a docker image
+You should clone the golosd repository, create base directories and modify configuration files.
 ```
+# Clone the repository:
 git clone https://github.com/GolosChain/golos.git
 cd golos
-```
-Now, you can modify config.ini, and set values for:
-1. `witness` 
-1. `private-key`
-1. `plugins` - if you don't need some of them you can remove one. 
 
-To do all of this, you should modify file `share/golosd/config/config.ini`. 
-
-As an example, you can get the minimal list of plugings for witness-node from the following file: https://github.com/GolosChain/golos/blob/master/share/golosd/config/config_witness.ini. 
-
-If you want to save some memory you may build the daemon with the flag `-DLOW_MEMORY_NODE=TRUE`. To do it, you should modify the file `CMakeLists.txt` in the root of the project.
- 
-And now, you can build docker-container from the root of the project:
-```
-sudo docker build -t goloschain/golos -f Dockerfile .
-```
-
-## Run docker container
-```
-sudo docker run -d \
-    -p 4243:4243 -p 8090:8090 -p 8091:8091 \
-    --name golos-default \
-    goloschain/golos
-```
-
-## Run docker container with external volume
-If you want to edit `config.ini` and don't want resync golosd on each docker rebuild, you may mount directories as external volumes.
-
-Good description is here: https://golos.io/golosd/@ropox/zapusk-golos-nody-v-konteijnere-dokera
-
-Steps:
-```
-# Create directory for configuration files:
+# Create a directory for configuration files:
 sudo mkdir -p /etc/golosd
 
 # Copy config files to the /etc directory:
@@ -64,22 +33,106 @@ sudo cp share/golosd/config/config.ini /etc/golosd/
 # Create directory for the blockchain:
 sudo mkdir -p /var/lib/golosd/
 
-# Copy the genesis initial file for the blockchain:
+# Copy the initial genesis file for the blockchain:
 sudo cp share/golosd/snapshot5392323.json /var/lib/golosd/
 ```
-Running of docker container with the external volumes is slightly different:
+
+Repository contains several configuration files, you may use them as skeleton:
+- [share/golosd/config/config.ini](https://github.com/GolosChain/golos/blob/master/share/golosd/config/config.ini) - contains default configuration for a API node with full database.
+- [share/golosd/config/config-witness.ini](https://github.com/GolosChain/golos/blob/master/share/golosd/config/config_witness.ini) - contains default configuration for a witness node.
+
+You may modify the following settings:
+- `witness` - witness account name (for a witness node)
+- `private-key` - active private key (for a witness node)
+- `plugins` - if you don't need some of them you can remove one.
+
+## Run docker-image from GolosCore
+To run the lastest version of golosd, execute the following command:
 ```
 sudo docker run -d \
-    -p 4243:4243 -p 8090:8090 -p 8091:8091 \
+    -p 4243:4243 \
+    -p 8090:8090 \
+    -p 8091:8091 \
     -v /etc/golosd:/etc/golosd \
-    -v /var/lib/golosd:/var/lib/golosd/ \
-    --name golos-default \
-    goloschain/golos
+    -v /var/lib/golosd:/var/lib/golosd \
+    --name golos-default  goloschain/golos:latest
+```
+
+## Replying golosd 
+If you have the blockchain (two files `/var/lib/golosd/blockchain/block_log` and `/var/lib/blockchain/block_log.index`) you may start replying, because it is much faster than resyncing from a network.
+
+To start replying you should run an additional container:
+```
+# Make sure that default container is stopped:
+sudo docker ps | grep golos-default
+
+# Stop container if it is running:
+sudo docker stop golos-default
+
+# Create container which will replay the blockchain:
+sudo docker run -d \
+    --env STEEMD_EXTRA_OPTS=--replay-blockchain \
+    -v /etc/golosd:/etc/golosd \
+    -v /var/lib/golosd:/var/lib/golosd \
+    --name golos-replying  goloschain/golos:latest
+    
+# To see the progress:
+sudo docker logs --tail 10 -f golos-replying
+
+# Wait finishing ... , and stop the container and remove one:
+sudo docker stop golos-replying
+sudo docker rm golos-replying
+
+# Replying is complete, now you can run normal golosd:
+sudo docker run -d \
+    -p 4243:4243 \
+    -p 8090:8090 \
+    -p 8091:8091 \
+    -v /etc/golosd:/etc/golosd \
+    -v /var/lib/golosd:/var/lib/golosd \
+    --name golos-default  goloschain/golos:latest
+```
+
+## Building of your own docker image
+Before building of your own docker image do the step with preparing of configuration.
+
+You may build your own docker image.
+- [Dockerfile](https://github.com/GolosChain/golos/blob/master/Dockerfile) - the default docker file for common configuration
+- [share/golosd/docker/Dockerfile-small](https://github.com/GolosChain/golos/blob/master/share/golosd/docker/Dockerfile-small) - the docker file with only one layer (result image size will be smaller than default).
+- [share/golosd/docker/Dockerfile-lowmem](https://github.com/GolosChain/golos/blob/master/share/golosd/docker/Dockerfile-lowmem) -  the docker file for LOWMEM mode (which doesn't contain full information, but may be emough).
+- [share/golosd/docker/Dockerfile-lowmem-small](https://github.com/GolosChain/golos/blob/master/share/golosd/docker/Dockerfile-lowmem-small) - the docker file for LOWMEM mode with only one layer
+
+Building of a docker container is quite simple.
+```
+# Remove the old image:
+sudo docker image rm local/golos
+
+# Build the new image (chose Dockerfile which you need):
+sudo docker build -t local/golos -f Dockerfile .
+
+# Run docker container:
+sudo docker run -d \
+    -p 4243:4243 \
+    -p 8090:8090 \
+    -p 8091:8091 \
+    -v /etc/golosd:/etc/golosd \
+    -v /var/lib/golosd:/var/lib/golosd \
+    --name golos-default  local/golos
 ```
 
 ## Get logs from docker container
 ```
 sudo docker logs --tail 10 -f golos-default
+```
+
+## Run cli_wallet in the docker container
+```
+sudo docker exec -ti golos-default /usr/local/bin/cli_wallet --server-rpc-endpoint="ws://127.0.0.1:8091"
+```
+
+## Attach to the docker container
+```
+sudo docker exec -ti golos-default /bin/bash
 ```
 
 ## Stop docker container
@@ -92,7 +145,7 @@ sudo docker stop golos-default
 sudo docker start golos-default
 ```
 
-## Build from sources (upgrade from previous version of daemon).
+## Build from sources (upgrade from the previous version of golosd).
 The following instruction is actual only for Ununtu 16.04.
 ```
 # Clone source code from github:
@@ -115,20 +168,21 @@ cmake \
 make -j $(nproc)
 sudo make install
 ```
-Before starting the new version of `golosd`, you should get config-file https://github.com/GolosChain/golos/blob/master/share/golosd/config/config.ini and set values for:
+Before starting the new version of `golosd`, you should get config-file [share/golosd/config/config.ini](https://github.com/GolosChain/golos/blob/master/share/golosd/config/config.ini) and set values for:
 
-1. `witness` 
-1. `private-key`
-1. `plugins` - if you don't need some of them you can remove one.
+- `witness` - account name of witness (for a witness node)
+- `private-key` - active private key (for a witness node)
+- `plugins` - if you don't need some of them you can remove one.
 
-As an example, you can get the minimal list of plugings for witness-node from the following file: https://github.com/GolosChain/golos/blob/master/share/golosd/config/config_witness.ini.
+As an example, you can get the minimal list of plugings for witness-node from the following file: [share/golosd/config/config_witness.ini](https://github.com/GolosChain/golos/blob/master/share/golosd/config/config_witness.ini).
 
-After that you should stop a previous version of daemon and replay blockchain:
+After that you should stop the previous version of the daemon and replay the blockchain:
 ```
 # Stopping of your daemon depends on your configuration. 
 # For example, if it's a simple running application: pkill -15 golosd
+# For runit: sudo sv stop golosd
 
-# Now, you can replay blockchain from block_log without resync:
+# Now, you can replay the blockchain from the block_log without resyncing from a network:
 /usr/local/bin/golosd --replay-blockchain
 ```
 
@@ -199,9 +253,5 @@ sudo cp ../share/golosd/golosd.sh /etc/service/golosd/run
 sudo chmod +x /etc/service/golosd/run
 
 # The golosd can be started:
-sudo runsv /etc/service/golosd
-
-# Do the following steps if you got error like: `fatal: unable to lock supervise/lock: temporary failure`:
-sudo systemctl stop runit
-sudo systemctl start runit
+sudo sv start golosd
 ```
