@@ -185,7 +185,8 @@ After that you should stop the previous version of the daemon and replay the blo
 # For example, if it's a simple running application: pkill -15 golosd
 # For runit: sudo sv stop golosd
 
-# Now, you can replay the blockchain from the block_log without resyncing from a network:
+# Now, you can replay the blockchain from the block_log 
+# without resyncing from a network:
 /usr/local/bin/golosd --replay-blockchain
 ```
 
