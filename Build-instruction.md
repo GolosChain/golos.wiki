@@ -127,7 +127,10 @@ sudo docker logs --tail 10 -f golos-default
 
 ## Run the cli_wallet in the docker container
 ```
-sudo docker exec -ti golos-default /usr/local/bin/cli_wallet --server-rpc-endpoint="ws://127.0.0.1:8091"
+sudo docker exec -ti golos-default \
+    /usr/local/bin/cli_wallet \
+    --wallet="/var/lib/golosd/wallet.json" \
+    --server-rpc-endpoint="ws://127.0.0.1:8091"
 ```
 
 ## Attach to the docker container
