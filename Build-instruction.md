@@ -110,7 +110,7 @@ sudo docker image rm local/golos
 # Build the new image (chose Dockerfile which you need):
 sudo docker build -t local/golos -f Dockerfile .
 
-# Run docker container:
+# Run the docker container:
 sudo docker run -d \
     -p 4243:4243 \
     -p 8090:8090 \
@@ -120,12 +120,12 @@ sudo docker run -d \
     --name golos-default  local/golos
 ```
 
-## Get logs from docker container
+## Get logs from the docker container
 ```
 sudo docker logs --tail 10 -f golos-default
 ```
 
-## Run cli_wallet in the docker container
+## Run the cli_wallet in the docker container
 ```
 sudo docker exec -ti golos-default /usr/local/bin/cli_wallet --server-rpc-endpoint="ws://127.0.0.1:8091"
 ```
@@ -135,12 +135,12 @@ sudo docker exec -ti golos-default /usr/local/bin/cli_wallet --server-rpc-endpoi
 sudo docker exec -ti golos-default /bin/bash
 ```
 
-## Stop docker container
+## Stop the docker container
 ```
 sudo docker stop golos-default
 ```
 
-## Start docker container
+## Start the docker container
 ```
 sudo docker start golos-default
 ```
