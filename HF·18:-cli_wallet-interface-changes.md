@@ -1,5 +1,3 @@
-# HF·18: cli_wallet interface changes
-
 ***This page contains information about API changes implemented in the client application cli_wallet to manually construct transactions.***
 
 ## Overview
