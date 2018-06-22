@@ -47,7 +47,7 @@ Commission fee can not be less than the value of account_creation_fee which is d
 
 To create a post the user have to also withdraw commission from her/his wallet. A number of creating posts per a certain time is limited by bandwidth which depends on the user's balance. Therefore, the user can not create comments or take part in voting too often because of the bandwidth does not allow this to happen.  
 
-The creator can delegate a piece of VESTS to the new account. In this case the piece of VESTS is also debited from creator's wallet and credited to VESTS balance of the new account. However, unlike the commission fee, delegated VESTS can be returned back to creator's wallet after 30 days.  
+The creator can delegate a piece of VESTS to the new account. In this case the piece of VESTS is also debited from creator's wallet and credited to VESTS balance of the new account. However, unlike the commission fee, delegated VESTS can be returned back to creator's wallet after a time set by delegates voting.  
 
  Procedure is called with the following arguments:
 ```
@@ -63,7 +63,7 @@ annotated_signed_transaction create_account_delegated(
 where:  
 `creator` —  an account which creates the new account;  
 `steem_fee` — commissions charged for creating the new account, which is debited from Golos balance of the creator and credited to VESTS balance of the new account. Commission amount is never returned back to the creator's wallet;  
-`delegated_vests` — commissions charged for creating the new account, which is debited from VESTS balance of the creator and credited to VESTS balance of the new account. Unlike commission fee, delegated amount can be returned back to creator's wallet after 30 days;  
+`delegated_vests` — commissions charged for creating the new account, which is debited from VESTS balance of the creator and credited to VESTS balance of the new account. Unlike commission fee, delegated amount can be returned back to creator's wallet after a time set by delegates voting;  
 `new_account_name` — a name of the new account;  
 `json_meta` — JSON metadata related to the new account;  
 `broadcast` — 'true' means, a transaction is passed to the demon; 'false' means doing a basic checking with passing a signed transaction to console.
@@ -89,7 +89,7 @@ annotated_signed_transaction create_account_with_keys_delegated(
 where:  
 `creator` — an account which creates the new account;  
 `steem_fee` — commissions charged for creating the new account, which is debited from Golos balance of the creator and credited to VESTS balance of the new account. Commission amount can not be less than the value of account_creation_fee which is determined by delegates voting. Commission fee is never returned back to the creator's wallet;  
-`delegated_vests` — commissions charged for creating the new account, which is debited from VESTS balance of the creator and credited to VESTS balance of the new account. Unlike commission fee, delegated amount can be returned back to creator's wallet after 30 days;  
+`delegated_vests` — commissions charged for creating the new account, which is debited from VESTS balance of the creator and credited to VESTS balance of the new account. Unlike commission fee, delegated amount can be returned back to creator's wallet after a time set by delegates voting;  
 `newname` — a name of the new account;  
 `json_meta` — JSON metadata related to the new account;  
 `owner` — public owner key of the new account;  
