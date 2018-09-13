@@ -47,6 +47,10 @@ You may modify the following settings:
 - `plugins` - if you don't need some of them you can remove one.
 
 ## Run docker-image from GolosCore
+Before running the latest version of golosd you should remove the previous version of docker image:
+```
+sudo docker image rm goloschain/golos:latest
+```
 To run the lastest version of golosd, execute the following command:
 ```
 sudo docker run -d \
