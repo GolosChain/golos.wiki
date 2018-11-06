@@ -20,7 +20,7 @@ public:
     bar() {}
 
     virtual ~bar() {
-    };
+    }
 
 protected:
     void megabar() {
